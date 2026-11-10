@@ -24,6 +24,7 @@ const StudentPortal = () => {
   useDocumentTitle("Student Portal | Allahul Musta'an Institute");
   const [feeStatus, setFeeStatus] = useState<{ semester: string | null; fee: number | null; alreadyPaid: boolean } | null>(null);
   const [feePaying, setFeePaying] = useState(false);
+  const [feeFailed, setFeeFailed] = useState(false);
   const [confirmUnenroll, setConfirmUnenroll] = useState<any | null>(null);
   const [unenrolling, setUnenrolling] = useState(false);
   const [loadFailed, setLoadFailed] = useState(false);
@@ -57,8 +58,8 @@ const StudentPortal = () => {
       const s = JSON.parse(localStorage.getItem('ami_student_session') || '{}');
       const token = s?.token;
       const res = await apiFetch(apiUrl('/api/student/fee-status'), { headers: { Authorization: 'Bearer ' + token } });
-      if (res.ok) setFeeStatus(await res.json());
-    } catch (e) { console.error('Fee status fetch error:', e); }
+      if (res.ok) { setFeeStatus(await res.json()); setFeeFailed(false); } else { setFeeFailed(true); }
+    } catch (e) { console.error('Fee status fetch error:', e); setFeeFailed(true); }
   };
 
   const handlePayFee = async () => {
@@ -202,8 +203,8 @@ if (gpaRes && typeof gpaRes.cgpa === "number") {
   };
 
   useEffect(() => {
-    loadFeeStatus();
-  }, []);
+    if (isLoggedIn) loadFeeStatus();
+  }, [isLoggedIn]);
 
   useEffect(() => {
     const session = localStorage.getItem('ami_student_session');
@@ -1035,7 +1036,14 @@ if (gpaRes && typeof gpaRes.cgpa === "number") {
             <div className="bg-card rounded-xl border border-border p-6">
               <h3 className="font-heading text-lg font-semibold text-foreground mb-1">Semester Fee</h3>
               {!feeStatus ? (
-                <p className="text-sm text-muted-foreground">Loading...</p>
+                feeFailed ? (
+                  <div className="flex items-center justify-between gap-3 text-sm text-destructive">
+                    <span>Could not load your fee details.</span>
+                    <Button variant="outline" size="sm" onClick={() => loadFeeStatus()}>Retry</Button>
+                  </div>
+                ) : (
+                  <p className="text-sm text-muted-foreground">Loading...</p>
+                )
               ) : feeStatus.semester === 'Graduated' ? (
                 <p className="text-sm text-muted-foreground">You have graduated - no further semester fees apply.</p>
               ) : !feeStatus.semester ? (
