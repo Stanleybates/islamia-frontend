@@ -1530,7 +1530,7 @@ const exportData = async (type: string) => {
               <div className="bg-card rounded-xl border border-border p-6">
                 <h3 className="font-heading text-lg font-semibold text-foreground mb-4">📊 Data Analytics Overview</h3>
                 <div className="overflow-x-auto">
-                  <table className="w-full text-sm">
+                  <table className="w-full min-w-[560px] text-sm">
                     <thead>
                       <tr className="border-b border-border">
                         <th className="text-left py-3 px-4 font-semibold text-muted-foreground">Metric</th>
@@ -1834,7 +1834,7 @@ const exportData = async (type: string) => {
               )}
               <div className="bg-card rounded-xl border border-border overflow-hidden">
                 <div className="overflow-x-auto">
-                  <table className="w-full text-sm">
+                  <table className="w-full min-w-[560px] text-sm">
                     <thead>
                       <tr className="border-b border-border bg-muted/50">
                         <th className="text-left p-4 font-semibold text-foreground">ID</th>
@@ -2054,8 +2054,8 @@ const exportData = async (type: string) => {
                   ) : (
                     <div className="space-y-4">
                       <button onClick={() => setSelectedResultCourse(null)} className="text-sm text-primary hover:underline">← Back</button>
-                      <div className="bg-card rounded-xl border border-border overflow-hidden">
-                        <table className="w-full text-sm">
+                      <div className="bg-card rounded-xl border border-border overflow-x-auto">
+                        <table className="w-full min-w-[560px] text-sm">
                           <thead>
                             <tr className="border-b border-border bg-muted/50">
                               <th className="text-left p-4 font-semibold">Student</th>
@@ -2118,8 +2118,8 @@ const exportData = async (type: string) => {
               )}
 
               {coursesInnerTab === "schedule" && (
-                <div className="bg-card rounded-xl border border-border overflow-hidden">
-                  <table className="w-full text-sm">
+                <div className="bg-card rounded-xl border border-border overflow-x-auto">
+                  <table className="w-full min-w-[560px] text-sm">
                     <thead>
                       <tr className="border-b border-border bg-muted/50">
                         <th className="text-left p-4 font-semibold">Course</th>
@@ -2164,8 +2164,8 @@ const exportData = async (type: string) => {
 
               {/* My Courses inner tab */}
               {myCourseInnerTab === "courses" && (
-                <div className="bg-card rounded-xl border border-border overflow-hidden">
-                  <table className="w-full text-sm">
+                <div className="bg-card rounded-xl border border-border overflow-x-auto">
+                  <table className="w-full min-w-[560px] text-sm">
                     <thead>
                       <tr className="border-b border-border bg-muted/50">
                         <th className="text-left p-4 font-semibold text-foreground">Course</th>
@@ -2255,8 +2255,8 @@ const exportData = async (type: string) => {
                   ) : (
                     <div className="space-y-4">
                       <button onClick={() => setSelectedResultCourse(null)} className="text-sm text-primary hover:underline">← Back</button>
-                      <div className="bg-card rounded-xl border border-border overflow-hidden">
-                        <table className="w-full text-sm">
+                      <div className="bg-card rounded-xl border border-border overflow-x-auto">
+                        <table className="w-full min-w-[560px] text-sm">
                           <thead>
                             <tr className="border-b border-border bg-muted/50">
                               <th className="text-left p-4 font-semibold">Student</th>
@@ -2366,8 +2366,8 @@ const exportData = async (type: string) => {
                       </div>
                     </div>
                   )}
-                  <div className="bg-card rounded-xl border border-border overflow-hidden">
-                    <table className="w-full text-sm">
+                  <div className="bg-card rounded-xl border border-border overflow-x-auto">
+                    <table className="w-full min-w-[560px] text-sm">
                       <thead>
                         <tr className="border-b border-border bg-muted/50">
                           <th className="text-left p-4 font-semibold">Course</th>
@@ -2462,7 +2462,7 @@ const exportData = async (type: string) => {
               )}
               <div className="bg-card rounded-xl border border-border overflow-hidden">
                 <div className="overflow-x-auto">
-                  <table className="w-full text-sm">
+                  <table className="w-full min-w-[560px] text-sm">
                     <thead>
                       <tr className="border-b border-border bg-muted/50">
                         <th className="text-left p-4 font-semibold text-foreground">Student</th>
@@ -2562,7 +2562,7 @@ const exportData = async (type: string) => {
               <h2 className="font-heading text-lg font-bold text-foreground">Payment Records</h2>
               <div className="bg-card rounded-xl border border-border overflow-hidden">
                 <div className="overflow-x-auto">
-                  <table className="w-full text-sm">
+                  <table className="w-full min-w-[560px] text-sm">
                     <thead>
                       <tr className="border-b border-border bg-muted/50">
                         <th className="text-left p-4 font-semibold text-foreground">ID</th>
@@ -2669,7 +2669,7 @@ const exportData = async (type: string) => {
               )}
               <div className="bg-card rounded-xl border border-border overflow-hidden">
                 <div className="overflow-x-auto">
-                  <table className="w-full text-sm">
+                  <table className="w-full min-w-[560px] text-sm">
                     <thead>
                       <tr className="border-b border-border bg-muted/50">
                         <th className="text-left p-4 font-semibold text-foreground">ID</th>
@@ -3120,8 +3120,8 @@ const exportData = async (type: string) => {
                   </div>
                 </div>
               )}
-              <div className="bg-card rounded-xl border border-border overflow-hidden">
-                <table className="w-full text-sm">
+              <div className="bg-card rounded-xl border border-border overflow-x-auto">
+                <table className="w-full min-w-[560px] text-sm">
                   <thead>
                     <tr className="border-b border-border bg-muted/50">
                       <th className="text-left p-4 font-semibold">Title</th>
