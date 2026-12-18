@@ -1,0 +1,19 @@
+.fc-card { position:relative; width:100%; aspect-ratio:1/1.25; perspective:500px;
+  container-type:inline-size; }
+.fc-half { position:absolute; left:0; right:0; height:50%; overflow:hidden;
+  backface-visibility:hidden; }
+.fc-half span { position:absolute; left:0; right:0; height:200%; display:flex;
+  align-items:center; justify-content:center; font-weight:700;
+  font-size:2.5rem; font-size:62cqw; font-variant-numeric:tabular-nums; }
+.fc-top,.fc-flip-top { top:0; border-radius:10px 10px 0 0; transform-origin:bottom; }
+.fc-top span,.fc-flip-top span { top:0; }
+.fc-bottom,.fc-flip-bottom { bottom:0; border-radius:0 0 10px 10px; transform-origin:top; }
+.fc-bottom span,.fc-flip-bottom span { bottom:0; }
+.fc-flip-top { z-index:3; }
+.fc-flip-bottom { z-index:2; transform:rotateX(90deg); }
+.fc-flip .fc-flip-top { animation:fc-ft .3s ease-in forwards; }
+.fc-flip .fc-flip-bottom { animation:fc-fb .3s .3s ease-out forwards; }
+@keyframes fc-ft { to { transform:rotateX(-90deg); } }
+@keyframes fc-fb { from { transform:rotateX(90deg); } to { transform:rotateX(0); } }
+.fc-line { position:absolute; left:0; right:0; top:50%; height:2px; z-index:5;
+  transform:translateY(-1px); }
